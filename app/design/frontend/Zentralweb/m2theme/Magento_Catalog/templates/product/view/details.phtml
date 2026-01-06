@@ -1,0 +1,382 @@
+<?php
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+
+/** @var \Magento\Catalog\Block\Product\View\Details $block */
+?>
+<?php if ($detailedInfoGroup = $block->getGroupSortedChildNames('detailed_info', 'getChildHtml')) :?>
+    <div class="product info detailed">
+        <?php $layout = $block->getLayout(); ?>
+        <div class="product data items" data-mage-init='{"tabs":{"openedState":"active"}}'>
+            <?php foreach ($detailedInfoGroup as $name) :?>
+                <?php
+                $html = $layout->renderElement($name);
+                if (!trim($html)) {
+                    continue;
+                }
+                $alias = $layout->getElementAlias($name);
+                $label = $block->getChildData($alias, 'title');
+                ?>
+                <div class="data item title"
+                     data-role="collapsible" id="tab-label-<?= $block->escapeHtmlAttr($alias) ?>">
+                    <a class="data switch"
+                       tabindex="-1"
+                       data-toggle="trigger"
+                       href="#<?= $block->escapeUrl($alias) ?>"
+                       id="tab-label-<?= $block->escapeHtmlAttr($alias) ?>-title">
+                        <?= /* @noEscape */ $label ?>
+                    </a>
+                </div>
+                <div class="data item content"
+                     aria-labelledby="tab-label-<?= $block->escapeHtmlAttr($alias) ?>-title" id="<?= $block->escapeHtmlAttr($alias) ?>" data-role="content">
+                    <?= /* @noEscape */ $html ?>
+                </div>
+            <?php endforeach;?>
+        </div>
+    </div>
+<?php endif; ?>
+
+<!--- Kva module modal block + ajax logic --->
+<?php
+$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+$_product = $objectManager->get('Magento\Framework\Registry')->registry('current_product');//get current product
+if(1/*!Mage::getSingleton('customer/session')->isLoggedIn()*/){
+    $logged = 'false';
+    $customer_data = $last_name = $first_name = $email =  '';
+}else{
+    $logged = 'true';
+}
+?>
+<div id="myModal" class="modal fade" role="dialog">
+    <div class="modal-dialog" style="    margin-top: 70px;">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Send KVA</h4>
+            </div>
+            <div class="modal-body">
+                <form id="kva_form" method="POST" action="/">
+                    <div class="form-group">
+                        <div class="inline_input">
+                            <label for="kva_prefix">Herr</label>
+                            <input type="text" class="form-control" id="kva_prefix" aria-describedby="firstnameHelp" placeholder="Herr">
+                        </div>
+
+                        <div class="inline_input">
+                            <label for="kva_first_name">Vorname</label>
+                            <input type="text" class="form-control" id="kva_first_name" aria-describedby="firstnameHelp" placeholder="Vorname" required>
+                        </div>
+
+                        <div class="inline_input">
+                            <label for="kva_last_name">Name</label>
+                            <input type="text" class="form-control" id="kva_last_name" aria-describedby="lastnameHelp" placeholder="Name">
+                        </div>
+                        <div style="clear: both;"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kva_company">Firma</label>
+                        <input type="text" class="form-control" id="kva_company" aria-describedby="companyHelp" placeholder="Firma" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="kva_address">Straße</label>
+                        <input type="text" class="form-control" id="kva_address" aria-describedby="addressHelp" placeholder="Straße, NR.">
+                    </div>
+
+                    <div class="form-group">
+                        <div class="inline_input">
+                            <label for="kva_zip">PLZ</label>
+                            <input type="text" class="form-control" id="kva_zip" aria-describedby="firstnameHelp" placeholder="PLZ">
+                        </div>
+                        <div class="inline_input">
+                            <label for="kva_city">Ort</label>
+                            <input type="text" class="form-control" id="kva_city" aria-describedby="firstnameHelp" placeholder="Ort">
+                        </div>
+                        <div style="clear: both;"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="inline_input">
+                            <label for="kva_phone">Telefon</label>
+                            <input type="tel" class="form-control" id="kva_phone" aria-describedby="emailHelp" placeholder="Telefon">
+                        </div>
+                        <div class="inline_input">
+                            <label for="kva_email">E-Mail_Adresse</label>
+                            <input type="email" class="form-control" id="kva_email" aria-describedby="emailHelp" placeholder="E-Mail_Adresse" required>
+                        </div>
+                        <div style="clear: both;"></div>
+                    </div>
+                    <button id="submit_kva_form" class="btn btn-primary">Submit</button>
+                </form>
+
+            </div>
+            <!--<div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>-->
+        </div>
+
+    </div>
+</div>
+<script type="text/javascript">
+    require(['jquery'], function ($) {
+    $( document ).ready(function() {
+        button = '<a id="kva_button" class="link-compare" data-toggle="modal" data-target="#myModal"><i class="fa fa-server fa-2x"></i></a>';
+        $(button).appendTo( ".box-tocart .fieldset .actions" );
+
+
+        $(".close").click(function () {
+            $('#myModal').hide();
+            $('#myModal').removeClass('in');
+        });
+
+        $("#myModal").click(function (e) {
+            if (e.target !== this)
+                return;
+
+            $('#myModal').hide();
+            $('#myModal').removeClass('in');
+        });
+
+        $("#kva_button").click(function () {
+            var logged = '<?=$logged;?>';
+            if (logged == 'true') {
+                send_kva(logged);
+                return false;
+            }
+            else {
+                $('#myModal').show();
+                $('#myModal').addClass('in');
+                return false;
+            }
+        });
+
+        $("#kva_form").submit(function () {
+            send_kva();
+            return false;
+        });
+
+        function send_kva() {
+            var logged = '<?=$logged;?>';
+            var sku = '<?=$_product->getSku();?>';
+            var qty = $("#qty").val();
+
+            if (logged == 'true') {
+                var data  = 'sku='+sku+'&qty='+qty;
+            }
+            else{
+                var inputs = $('#kva_form :input');
+                var values = new Array();
+                inputs.each(function() {
+                    values[$(this).attr('id')] = $(this).val();
+                });
+
+                var out = [];
+
+                for (var key in values) {
+                    if (values.hasOwnProperty(key)) {
+                        out.push(key + '=' + encodeURIComponent(values[key]));
+                    }
+                }
+
+                var data = out.join('&')+'&sku='+sku+'&qty='+qty;
+            }
+
+            jQuery.ajax({
+                beforeSend: function(){},
+                success :function(){
+                    $("#myModal input" ).each(function() {$( this ).val('');});
+                    $('#myModal').hide();
+                    $('#myModal').removeClass('in');
+                },
+                error :function(){
+                    $("#myModal" ).each(function() {$( this ).val('');});
+                    $('#myModal').hide();
+                    $('#myModal').removeClass('in');
+                },
+                data: data,
+                type: 'post',
+                url: '/console/index/send'
+            });
+        }
+    });
+    });
+</script>
+<style>
+    #kva_button{
+        cursor: pointer;
+        margin: 20px 0px 0px 3px;
+        display: inline-block;
+    }
+
+    .inline_input{
+        float:left;
+        margin-right: 10px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-control {
+        display: block;
+        width: 100%;
+        height: 34px;
+        padding: 6px 12px;
+        font-size: 14px;
+        line-height: 1.42857143;
+        color: #555;
+        background-color: #fff;
+        background-image: none;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        -webkit-box-shadow: inset 0 1px 1px rgba(0,0,0,0.075);
+        box-shadow: inset 0 1px 1px rgba(0,0,0,0.075);
+        -webkit-transition: border-color ease-in-out .15s, -webkit-box-shadow ease-in-out .15s;
+        -o-transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+        transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+    }
+
+    #kva_prefix{
+        width: 80px;
+    }
+
+    #kva_last_name, kva_first_name {
+        width: 200px;
+    }
+
+    #kva_company, #kva_address{
+        width: 530px;
+    }
+
+    #kva_zip, #kva_city, #kva_phone, #kva_email{
+        width: 260px;
+    }
+
+    .modal-open {
+        overflow: hidden;
+    }
+
+    .modal {
+        display: none;
+        overflow: hidden;
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 999;
+        -webkit-overflow-scrolling: touch;
+        outline: 0;
+    }
+
+    .modal-open .modal {
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .modal-dialog {
+        position: relative;
+        width: auto;
+        margin: 10px;
+    }
+
+    .modal-content {
+        position: relative;
+        background-color: #fff;
+        border: 1px solid #999;
+        border: 1px solid rgba(0, 0, 0, 0.2);
+        border-radius: 6px;
+        background-clip: padding-box;
+        outline: 0;
+    }
+
+    .modal-backdrop {
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        background-color: #000;
+    }
+    .modal-backdrop.fade {
+        opacity: 0;
+        filter: alpha(opacity=0);
+    }
+    .modal-backdrop.in {
+        opacity: 0.5;
+        filter: alpha(opacity=50);
+    }
+
+    .modal-header {
+        padding: 15px;
+        border-bottom: 1px solid #e5e5e5;
+        min-height: 16.428571429px;
+    }
+
+    .modal-header .close {
+        margin-top: -2px;
+        float: right;
+    }
+
+    .modal-title {
+        margin: 0;
+        line-height: 1.428571429;
+    }
+
+    .modal-body {
+        position: relative;
+        padding: 15px;
+    }
+
+    .modal-footer {
+        padding: 15px;
+        text-align: right;
+        border-top: 1px solid #e5e5e5;
+    }
+    .modal-footer:before, .modal-footer:after {
+        content: " ";
+        display: table;
+    }
+    .modal-footer:after {
+        clear: both;
+    }
+    .modal-footer .btn + .btn {
+        margin-left: 5px;
+        margin-bottom: 0;
+    }
+    .modal-footer .btn-group .btn + .btn {
+        margin-left: -1px;
+    }
+    .modal-footer .btn-block + .btn-block {
+        margin-left: 0;
+    }
+
+    .modal-scrollbar-measure {
+        position: absolute;
+        top: -9999px;
+        width: 50px;
+        height: 50px;
+        overflow: scroll;
+    }
+
+    @media (min-width: 768px) {
+        .modal-dialog {
+            width: 600px;
+            margin: 30px auto;
+        }
+
+        .modal-sm {
+            width: 300px;
+        }
+    }
+    @media (min-width: 992px) {
+        .modal-lg {
+            width: 900px;
+        }
+    }
+</style>
+<!--- Kva module modal block + ajax logic --->

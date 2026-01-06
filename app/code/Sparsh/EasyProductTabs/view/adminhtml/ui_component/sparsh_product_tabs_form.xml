@@ -1,0 +1,209 @@
+<?xml version="1.0"?>
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">
+                sparsh_product_tabs_form.sparsh_product_tabs_form_data_source
+            </item>
+        </item>
+        <item name="template" xsi:type="string">templates/form/collapsible</item>
+    </argument>
+    <settings>
+        <buttons>
+            <button name="save" class="Sparsh\EasyProductTabs\Block\Adminhtml\SaveButton"/>
+            <button name="back" class="Sparsh\EasyProductTabs\Block\Adminhtml\BackButton"/>
+        </buttons>
+        <namespace>sparsh_product_tabs_form</namespace>
+        <dataScope>data</dataScope>
+        <deps>
+            <dep>sparsh_product_tabs_form.sparsh_product_tabs_form_data_source</dep>
+        </deps>
+    </settings>
+    <dataSource name="sparsh_product_tabs_form_data_source">
+        <argument name="data" xsi:type="array">
+            <item name="js_config" xsi:type="array">
+                <item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
+            </item>
+        </argument>
+        <settings>
+            <submitUrl path="sparsh_easy_product_tabs/index/save"/>
+        </settings>
+        <dataProvider class="Sparsh\EasyProductTabs\Ui\Component\DataProvider\ProductTabsProvider"
+                      name="sparsh_product_tabs_form_data_source">
+            <settings>
+                <requestFieldName>id</requestFieldName>
+                <primaryFieldName>tab_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+    <fieldset name="product_tabs">
+        <settings>
+            <collapsible>false</collapsible>
+            <label/>
+        </settings>
+        <fieldset name="tabinformation">
+            <settings>
+                <level>2</level>
+                <label/>
+            </settings>
+            <field name="id">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="visible" xsi:type="boolean">false</item>
+                        <item name="dataType" xsi:type="string">text</item>
+                        <item name="formElement" xsi:type="string">input</item>
+                        <item name="dataScope" xsi:type="string">id</item>
+                        <item name="source" xsi:type="string">tab_id</item>
+                    </item>
+                </argument>
+            </field>
+            <field name="type" formElement="input">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="label" xsi:type="string">Tab Type</item>
+                        <item name="source" xsi:type="string">tabinformation</item>
+                        <item name="dataScope" xsi:type="string">type</item>
+                        <item name="default" xsi:type="string">custom</item>
+                    </item>
+                </argument>
+                <settings>
+                    <dataType>text</dataType>
+                    <disabled>1</disabled>
+                </settings>
+            </field>
+            <field name="is_active" formElement="checkbox">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="source" xsi:type="string">tabinformation</item>
+                        <item name="default" xsi:type="number">1</item>
+                    </item>
+                </argument>
+                <settings>
+                    <dataType>boolean</dataType>
+                    <label translate="true">Enable Tab</label>
+                    <dataScope>is_active</dataScope>
+                </settings>
+                <formElements>
+                    <checkbox>
+                        <settings>
+                            <valueMap>
+                                <map name="false" xsi:type="number">0</map>
+                                <map name="true" xsi:type="number">1</map>
+                            </valueMap>
+                            <prefer>toggle</prefer>
+                        </settings>
+                    </checkbox>
+                </formElements>
+            </field>
+            <field name="name">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="label" xsi:type="string">Tab Name</item>
+                        <item name="dataType" xsi:type="string">text</item>
+                        <item name="formElement" xsi:type="string">input</item>
+                        <item name="validation" xsi:type="array">
+                            <item name="required-entry" xsi:type="boolean">true</item>
+                        </item>
+                        <item name="source" xsi:type="string">tabinformation</item>
+                        <item name="dataScope" xsi:type="string">name</item>
+                    </item>
+                </argument>
+            </field>
+            <field name="label">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="label" xsi:type="string">Tab Label</item>
+                        <item name="dataType" xsi:type="string">text</item>
+                        <item name="formElement" xsi:type="string">input</item>
+                        <item name="validation" xsi:type="array">
+                            <item name="required-entry" xsi:type="boolean">true</item>
+                        </item>
+                        <item name="source" xsi:type="string">tabinformation</item>
+                        <item name="dataScope" xsi:type="string">label</item>
+                        <item name="notice" xsi:type="string" translate="true">You can use {{set_as_default}} variable for default tab type to display default label.</item>
+                    </item>
+                </argument>
+            </field>
+            <field name="store_id">
+                <argument name="data" xsi:type="array">
+                    <item name="options" xsi:type="object">Magento\Cms\Ui\Component\Listing\Column\Cms\Options</item>
+                    <item name="config" xsi:type="array">
+                        <item name="label" xsi:type="string" translate="true">Store View</item>
+                        <item name="dataType" xsi:type="string">number</item>
+                        <item name="formElement" xsi:type="string">multiselect</item>
+                        <item name="validation" xsi:type="array">
+                            <item name="required-entry" xsi:type="boolean">true</item>
+                        </item>
+                        <item name="source" xsi:type="string">tabinformation</item>
+                        <item name="dataScope" xsi:type="string">store_id</item>
+                    </item>
+                </argument>
+            </field>
+            <field name="customer_group_id">
+                <argument name="data" xsi:type="array">
+                    <item name="options" xsi:type="object">Magento\Customer\Ui\Component\Listing\Column\Group\Options
+                    </item>
+                    <item name="config" xsi:type="array">
+                        <item name="label" xsi:type="string" translate="true">Customer Groups</item>
+                        <item name="dataType" xsi:type="string">number</item>
+                        <item name="formElement" xsi:type="string">multiselect</item>
+                        <item name="validation" xsi:type="array">
+                            <item name="required-entry" xsi:type="boolean">true</item>
+                        </item>
+                        <item name="source" xsi:type="string">tabinformation</item>
+                        <item name="dataScope" xsi:type="string">customer_group_id</item>
+                    </item>
+                </argument>
+            </field>
+            <field name="content">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="dataType" xsi:type="string">text</item>
+                        <item name="formElement" xsi:type="string">wysiwyg</item>
+                        <item name="source" xsi:type="string">tabinformation</item>
+                        <item name="label" xsi:type="string">Content</item>
+                        <item name="template" xsi:type="string">ui/form/field</item>
+                        <item name="wysiwyg" xsi:type="boolean">true</item>
+                        <item name="dataScope" xsi:type="string">content</item>
+                        <item name="rows" xsi:type="number">8</item>
+                        <item name="notice" xsi:type="string" translate="true">You can use {{set_as_default}} variable for default tab type to display default content.</item>
+                    </item>
+                </argument>
+            </field>
+            <field name="sort_order">
+                <argument name="data" xsi:type="array">
+                    <item name="config" xsi:type="array">
+                        <item name="label" xsi:type="string">Sort Order</item>
+                        <item name="visible" xsi:type="boolean">true</item>
+                        <item name="dataType" xsi:type="string">text</item>
+                        <item name="formElement" xsi:type="string">input</item>
+                        <item name="source" xsi:type="string">tabinformation</item>
+                        <item name="notice" xsi:type="string" translate="true">Make sure that sort order is unique for all tabs.</item>
+                        <item name="validation" xsi:type="array">
+                            <item name="validate-number" xsi:type="boolean">true</item>
+                            <item name="required-entry" xsi:type="boolean">true</item>
+                        </item>
+                    </item>
+                </argument>
+            </field>
+        </fieldset>
+    </fieldset>
+    <htmlContent name="block_promo_catalog_edit_tab_conditions" sortOrder="20">
+        <argument name="data" xsi:type="array">
+            <item name="wrapper" xsi:type="array">
+                <item name="label" xsi:type="string" translate="true">Conditions</item>
+                <item name="collapsible" xsi:type="boolean">true</item>
+                <item name="opened" xsi:type="boolean">true</item>
+            </item>
+        </argument>
+        <settings>
+            <wrapper>
+                <canShow>true</canShow>
+                <componentType>fieldset</componentType>
+            </wrapper>
+        </settings>
+        <block class="Sparsh\EasyProductTabs\Block\Adminhtml\Conditions"
+               name="promo_catalog_edit_tab"/>
+    </htmlContent>
+</form>

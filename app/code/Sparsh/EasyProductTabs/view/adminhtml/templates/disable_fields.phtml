@@ -1,0 +1,15 @@
+<script>
+    require([
+        'jquery',
+        'uiRegistry'
+    ], function ($, uiRegistry) {
+        uiRegistry.get('sparsh_product_tabs_form.sparsh_product_tabs_form.product_tabs.tabinformation.type', function(element) {
+            var fieldName = uiRegistry.get('sparsh_product_tabs_form.sparsh_product_tabs_form.product_tabs.tabinformation.name');
+            if(element.value() == "default") {
+                fieldName.disabled(true);
+            } else {
+                fieldName.disabled(false);
+            }
+        });
+    });
+</script>

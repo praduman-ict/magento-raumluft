@@ -1,0 +1,153 @@
+<link rel="stylesheet" type="text/css" href="<?php echo $block->getViewFileUrl('Magento_Catalog::css/owlcarousel.css')?>">
+
+<style>
+    .zw_trend_produkte {
+
+        padding: 0px 60px ;
+    }
+    .zw_trend_produkte .owl-stage-outer {
+        /*padding-left: 27px;*/
+    }
+    .zw_trend_produkte .zw_trend_img {
+        float: left;
+        width: 125px !important;
+    }
+    .zw_trend_produkte h5 {
+        float: left;
+        width: 80%;
+        margin: 25px 0px 0px 0px;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 200;
+        min-height: 30px;
+        line-height: 150%;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        white-space: nowrap;
+    }
+    .zw_trend_produkte .zw_trend_direction {float: right; width: 25px;}
+    .zw_trend_produkte li {clear: both; margin: 10px 0 0; border-bottom: 1px solid #409172; display: inline-block; float: none; padding: 0 10px 10px; counter-increment: my-awesome-counter;}
+    .zw_trend_produkte li::before {content: counter(my-awesome-counter) ". "; color: #000; font-weight: normal; float: left; margin: 0 5px 0 0;}
+    .block.zw_trend.block-layered-nav {
+        margin: 0px;
+        background:  url("{{view url="images/intrend_background.jpg"}}");
+        background-size: cover;
+        padding: 20px;
+        /*margin-right: 43px;*/
+    }
+    .zw_trend .block-title {margin: 0px;}
+    .zw_trend .block-title strong{font-size: 18px;font-weight: 300;vertical-align: middle;}
+    .zw_trend h1{
+        color: #fff;
+        font-size: 35px;
+        margin: 0px 0px 20px 8px;
+        padding: 0px 60px ;
+    }
+    .trend_number {
+        font-size: 120px;
+        position: absolute;
+        left: -28px;
+        color: #fff;
+        font-family: "Oswald";
+        font-weight: bold;
+        -webkit-text-stroke: 2px #86C0E4;
+    }
+    .trend_direction{
+        position: absolute;
+        left: 97px;
+        height: 25px !important;
+        width: 25px !important;
+        top: 3px;
+
+    }
+    .trend_button {
+        display: inline-block;
+        background: #0C81C9;
+        color: #fff;
+        border: 1px solid #0C81C9;
+        border-radius: 3px;
+        padding: 5px 15px;
+        font-weight: 100;
+        font-size: 13px;
+        margin: 14px 0px;
+        float: left;
+    }
+    .zw_trend .owl-carousel.owl-drag .owl-item {
+        margin: 0px -27px 0px 27px;
+    }
+</style>
+<?php
+$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+$category = $objectManager->get('Magento\Framework\Registry')->registry('current_category');//get current category
+$categoryProducts = $category->getProductCollection()->addAttributeToSelect('*');
+$in_trend_count = 0;
+ if(sizeof($categoryProducts) > 0) {
+     foreach ($categoryProducts as $product )
+     {
+         $zw_is_trend = $product->getData('zw_is_trend');
+         if ($product->isSaleable() && $zw_is_trend == 1){
+                $in_trend_count++;
+         }
+     }
+     if($in_trend_count > 0){
+         $imageHelper  = $objectManager->get('\Magento\Catalog\Helper\Image');
+         ?>
+        <div class="block zw_trend block-layered-nav">
+            <h1><?php echo $block->getData('title'); ?></h1>
+            <div class="block-content">
+                <div class="zw_trend_produkte inner-content owl-carousel ">
+                    <?php
+                    $num = 1;
+                    foreach ($categoryProducts as $product )
+                    {
+                        $imageUrl = $imageHelper->init($product, 'product_page_image_small')->setImageFile($product->getFile())->resize(125, 125)->getUrl();
+                        $zw_is_trend = $product->getData('zw_is_trend');
+                        $zw_is_trend_direction = $product->getAttributeText('zw_is_trend_direction');
+
+                        if ($product->isSaleable() && $zw_is_trend == 1){
+                            echo '<div class=" item">';
+                            echo '<span class="trend_number">'.$num.'</span>';
+                            echo '<a href="'.$product->getProductUrl().'" title="'.$product->getName().'">';
+                            echo '<img src="'.$imageUrl.'" width="50" height="50" alt="'.$product->getName().'" class="zw_trend_img" />';
+                            echo '<img class="trend_direction" src="{{view url=\'images/'.$zw_is_trend_direction.'.png\'}}" alt="" class="'.$product->getName().'" />';
+                            echo '<h5>'.mb_substr($product->getName(), 0, 50).'...</h5>';
+                            echo '<span class="trend_button">Produktdetails</span>';
+                            echo '</a>';
+                            echo '</div>';
+                            $num ++;
+                        }
+                    }
+                    ?>
+                </div>
+            </div>
+        </div>
+<?php
+     }
+ }
+ ?>
+<script>
+    (function  () {
+        require(["jquery","owlcarousel"],function($) {
+            $(document).ready(function() {
+                $(".zw_trend_produkte").owlCarousel({
+                    navigation : false, // Show next and prev buttons
+                    autoPlay: false, //Set AutoPlay to 3 seconds
+                    loop:false,
+                    //margin:10,
+                    /*nav:true,*/
+                    responsive:{
+                        0:{
+                            items:1
+                        },
+                        600:{
+                            items:2
+                        },
+                        1000:{
+                            items:4
+                        }
+                    }
+                });
+            });
+        });
+    })();
+</script>

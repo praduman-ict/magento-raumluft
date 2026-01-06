@@ -1,0 +1,78 @@
+<?php
+$helper = $this->helper(\Sparsh\Testimonials\Helper\General::class);
+if ($helper->getConfigData()) {
+    $data = $block->getTestimonialsOnHomePage();
+    if (count($data) > 0) {
+        ?>
+        <div class="sparsh-testimonials-block">
+            <div class="sparsh-testimonial-buttons">
+                <h1><?= $block->escapeHtml(__('Testimonials')); ?></h1>
+                <p class="new-testimonial"> <a class="action primary" title="<?= $block->escapeHtmlAttr(__('Add New Testimonial')); ?>" href="<?= $block->escapeUrl($this->getUrl('testimonials/addnew')) ?>"><?= $block->escapeHtml(__('Add New Testimonial')); ?></a></p>
+            </div>
+            <div class="container">
+                <div class="sparsh-testimonials-content-outer owl-carousel owl-loaded clearfix">
+                    <?php
+                    $inc = 1;
+                    foreach ($data as $item) :
+                        ?>
+                        <div class="item sparsh-testimonials-content-block">
+                            <div class="sparsh-testimonials-detail">
+                                <?= $block->escapeHtml($block->getMessage($item['message']));
+                                ?>
+                            </div>
+                            <div class="sparsh-testimonials-name">
+                                <span class="bold-text"><?= $block->escapeHtml($item['name']); ?></span>
+                                <span><?= $block->escapeHtml($block->getPlace($item['place']));
+                                    ?></span>
+                            </div>
+                        </div>
+                    <?php
+                    endforeach;
+                    ?>
+                </div>
+                <div class="view-all-testimonials">
+                    <a href="<?= $block->escapeUrl($block->getUrl()).'testimonials' ?>" class="action primary" title="<?= $block->escapeHtmlAttr(__('VIEW ALL TESTIMONIALS')) ?>"><?= $block->escapeHtml(__('VIEW ALL TESTIMONIALS')); ?></a>
+                </div>
+            </div>
+        </div>
+        <script>
+            require(['jquery', 'owal'], function ($) {
+                jQuery('.sparsh-testimonials-content-outer').owlCarousel({
+                    loop: false,
+                    margin: 30,
+                    nav: true,
+                    navText: ["<img src='<?= $block->escapeUrl($block->getViewFileUrl('Sparsh_Testimonials::images/left-arrow.png')) ?>'>","<img src='<?= $block->escapeUrl($block->getViewFileUrl('Sparsh_Testimonials::images/right-arrow.png')) ?>'>"],
+                    autoplay:false,
+                    responsive: {
+                        320: {
+                            items: 1,
+                            nav:false
+                        },
+                        599: {
+                            items: 2
+                        },
+                        991: {
+                            items: 3
+                        },
+                        1280: {
+                            items: 3
+                        }
+                    }
+                });
+            });
+        </script>
+    <?php } else { ?>
+        <div class="sparsh-testimonials-block">
+            <div class="sparsh-testimonial-buttons">
+                <h1><?= $block->escapeHtml(__('Testimonials')); ?></h1>
+                <p class="new-testimonial"> <a class="action primary" title="<?= $block->escapeHtml(__('Add New Testimonial')); ?>" href="<?= $block->escapeUrl($this->getUrl('testimonials/addnew')) ?>"><?= $block->escapeHtml(__('Add New Testimonial')); ?></a></p>
+            </div>
+            <div class="container">
+                <div class="sparsh-testimonials-content-outer-no owl-carousel owl-loaded clearfix">
+                    <span><?= $block->escapeHtml(__('No Testimonial Found'));?></span>
+                </div>
+            </div>
+        </div>
+    <?php }
+}
+?>

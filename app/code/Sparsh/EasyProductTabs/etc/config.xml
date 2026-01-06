@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <sparsh_easy_product_tabs>
+            <general>
+                <enabled>1</enabled>
+                <edit_default_tabs_enabled>0</edit_default_tabs_enabled>
+            </general>
+        </sparsh_easy_product_tabs>
+    </default>
+</config>

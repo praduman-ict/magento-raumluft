@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Magento, Inc. All rights reserved.
+ * See COPYING.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="header.container">
+            <container name="header.cro.wrapper" htmlClass="panel" htmlTag="div" before="-">
+                    <block class="Magento\Framework\View\Element\Template" name="cro_header" template="Magento_Theme::html/cro-header.phtml" />
+            </container>
+ 		</referenceContainer>
+
+		<referenceContainer name="header-wrapper">
+            <container name="header.panel.wrapper" htmlClass="header-user" htmlTag="div" before="-">
+                <container name="header.panel" label="Page Header Panel" htmlTag="div" htmlClass="panel header">
+                    <block class="Magento\Customer\Block\Account\Navigation" name="header.links">
+                        <arguments>
+                            <argument name="css_class" xsi:type="string">header links</argument>
+                        </arguments>
+                    </block>
+                </container>
+            </container>
+            <!--<container name="header.user" label="Page Header Panel" htmlTag="div" htmlClass="header-user">
+				<block class="Magento\Framework\View\Element\Html\Links" name="header.links">
+					<arguments>
+						<argument name="css_class" xsi:type="string">header links</argument>
+					</arguments>
+				</block>
+			</container>-->
+        </referenceContainer>
+		<referenceContainer name="footer-container">
+            <container name="footer" as="footer" label="Page Footer" htmlTag="div" htmlClass="footer">
+                <block class="Magento\Theme\Block\Html\Footer" name="copyright" template="Magento_Theme::html/footer.phtml"/>
+				<block class="Magento\Store\Block\Switcher" name="store_switcher" as="store_switcher" template="Magento_Store::switch/stores.phtml"/>
+            </container>
+        </referenceContainer>
+		<referenceBlock name="footer_links" remove="true" />
+		<referenceBlock name="report.bugs" remove="true" />
+        <move element="catalog.compare.link" destination="header-wrapper"  after="minicart"/>
+    </body>
+</page>

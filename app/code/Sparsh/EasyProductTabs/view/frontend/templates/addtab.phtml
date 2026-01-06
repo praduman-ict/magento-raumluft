@@ -1,0 +1,24 @@
+<?= /* @noEscape */ $block->getChildHtml(); ?>
+<?php
+if (!empty($block->getJsLayout())) {
+    $jsLayout = \Zend_Json::decode($block->getJsLayout());
+    foreach ($jsLayout as $layout) {
+        $description = $layout['description'];
+        if (strpos($layout['description'], '{{set_as_default}}') !== false) {
+            $description = str_replace("{{set_as_default}}", "", $layout["description"]);
+        }
+        ?>
+        <div><?= /* @noEscape */ $description; ?></div>
+        <?php
+    }
+}
+if (!empty($block->getData('description'))) {
+    echo $this->getLayout()->createBlock(
+        \Magento\Catalog\Block\Product\View\Description::class,
+        "",
+        ['data' => ['at_call' => 'getDescription']]
+    )->setTemplate("Magento_Catalog::product/view/attribute.phtml")->setData('callPlugin', 1)->toHtml();
+}
+if (!empty($block->getData('attributes'))) {
+    echo $this->getLayout()->createBlock(\Magento\Catalog\Block\Product\View\Attributes::class)->setTemplate("Magento_Catalog::product/view/attributes.phtml")->setData('callPlugin', 1)->toHtml();
+}

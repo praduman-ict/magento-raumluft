@@ -1,0 +1,14 @@
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"   xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="sales_order_save_after">
+        <observer name="mymodule_controller_success_action" instance="Zentralweb\Console\Observer\MyObserver"  />
+    </event>
+    <event name="checkout_submit_all_after">
+        <observer name="module_controller_success_action" instance="Zentralweb\Console\Observer\MyObserver"  />
+    </event>
+    <event name="catalog_category_save_after">
+        <observer name="module_controller_change_category" instance="Zentralweb\Console\Observer\CatObserver"  />
+    </event>
+    <event name="catalog_product_save_after">
+        <observer name="module_controller_change_product" instance="Zentralweb\Console\Observer\ProductObserver"  />
+    </event>
+</config>

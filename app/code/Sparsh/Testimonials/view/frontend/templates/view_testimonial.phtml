@@ -1,0 +1,52 @@
+<?php
+$helper = $this->helper(\Sparsh\Testimonials\Helper\General::class);
+if ($helper->getConfigData()) { ?>
+<div class="sparsh-testimonials-block">
+    <div class="sparsh-testimonial-buttons">
+        <h1><?= $block->escapeHtml(__('Testimonials')); ?></h1>
+        <p class="new-testimonial"> <a class="action primary" title="<?= $block->escapeHtmlAttr(__('Add New Testimonial')); ?>" href="<?= /* @noEscape */ $this->getUrl('testimonials/addnew') ?>"><?= $block->escapeHtml(__('Add New Testimonial')); ?></a></p>
+    </div>
+    <?php
+    $data = $block->getTestimonialWithPaging();
+    if (count($data) > 0) {
+        ?>
+        <div class="testimonials-data">
+            <div class="people-block">
+                <div class="sparsh-testimonials-message-column testimonials-full-width">
+                    <ul>
+                        <?php
+                        foreach ($data as $item) {
+                            ?>
+                            <li>
+                                <div class="sparsh-testimonials-detail"> 
+                                    <p class="product-testimonial-text static-page-tetimonials-title" >
+                                        <?= /* @noEscape */ '"'.$item['message'].'"'; ?>
+                                    </p>
+                                    <div class="sparsh-testimonials-name static-page-tetimonials-name">
+                                        <span class="bold-text">    <?= /* @noEscape */ $item['name']; ?></span>
+                                        <span><?= /* @noEscape */ ($item['place'])?$item['place']:'&nbsp;'; ?></span>
+                                    </div>
+                                </div>
+                            </li>
+                            <?php
+                        }
+                        ?>      
+                    </ul>
+                </div>
+            </div>
+            <?php if ($block->getPagerHtml()) : ?>
+                <div class="order-products-toolbar toolbar bottom"><?= $block->getPagerHtml(); ?></div>
+            <?php endif ?>
+        </div>
+        <?php } else { ?>
+        <div class="sparsh-testimonials-block">
+            <div class="container">        
+                <div class="sparsh-testimonials-content-outer-no owl-carousel owl-loaded clearfix">
+                    <span><?= /* @noEscape */ __('No Testimonial Found');?></span>
+                </div>
+            </div>
+        </div>
+        <?php
+}
+}
+?>

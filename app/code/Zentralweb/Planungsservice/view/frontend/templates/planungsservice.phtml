@@ -1,0 +1,413 @@
+<!--<h2>
+    <?php /*echo $block->getMymodule(); */?>
+</h2>-->
+
+<?php
+$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+$request = $objectManager->get('Magento\Framework\App\Request\Http');
+$data = $request->getParams();
+
+$zwqm = "";
+$zwbauart = "";
+$zwluft = "";
+if($data) {
+    if(isset($data["wohnflaeche"])) {
+        $zwqm = $data["wohnflaeche"];
+    }
+    if(isset($data["bauart"])) {
+        $zwbauart = $data["bauart"];
+    }
+    if(isset($data["belueftung"])) {
+        $zwluft = $data["belueftung"];
+    }
+}
+?>
+<!-- ZENTRALWEB BERATUNGSSERVICE -->
+<style>
+    .beratungsservice {margin: 30px 0;}
+    .beratungsservice .row {margin: 10px 0 20px;}
+    .beratungsservice label {text-transform: none;}
+    .beratungsservice .form-inline .form-control {width: 100%;}
+    .beratungsservice .form-control, .beratungsservice select, .beratungsservice textarea {width: 100%;}
+    .beratungsservice textarea {height: 150px; border: 1px solid #b0b0b1;}
+
+    .beratungsservice .carousel-inner {display: block; width: 100%; height: auto; overflow: hidden;}
+
+    .beratungsservice .carousel-inner .step {float:left; display: none; transition: transform .6s ease-in-out; -webkit-transition: -webkit-transform .6s ease-in-out; -o-transition: -o-transform .6s ease-in-out; -webkit-backface-visibility: hidden;}
+
+    .beratungsservice .carousel-inner .step.active {display: block; transform: translate3d(0,0,0); -webkit-transform: translate3d(0,0,0);}
+    .beratungsservice .zw-kon-vorteile ul {margin-left: 1em;}
+    .beratungsservice .zw-kon-vorteile ul li {padding-left: 1.2em; margin-bottom: 1em; line-height: 24px;}
+    .beratungsservice .zw-kon-vorteile ul li:before {font-family: "FontAwesome"; content: "\f00c"; margin-left: -1.2em; width: 1.2em; margin-right: 6px; font-size: 16px; color: #293A49;}
+</style>
+<div="container">
+<div class="row">
+    <div class="col-md-12">
+        <h1>Planungsservice</h1>
+        <h2>Sie wollen Ihr Lüftungssystem planen und suchen professionelle Hilfe?</h2>
+    </div>
+</div>
+<div data-href-id="reparatur" class="beratungsservice row page-block">
+    <div class="col-md-6 carousel slide" data-ride="carousel" data-interval="false">
+        <div class="carousel-inner" role="listbox" id="slideforms">
+            <form action="/planungsservice/index/sendemail" method="POST" enctype="multipart/form-data">
+                <?php echo $block->getBlockHtml('formkey'); ?>
+                <input type="hidden" id="g-recaptcha-response" name="g-recaptcha-response" />
+                <!-- Step 1 -->
+                <div class="col-md-12 well active step" id="step1">
+                    <h3>Starten Sie mit der Planung.</h3>
+                    <p>Bitte geben Sie zunächst die Grunddaten zu Ihrem Haus bzw. Gebäude ein. Diese Angaben werden benötigt für die Berechnung der Leistungsstärke vom Belüftungssystem.</p>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="wohnflaeche">Wohnfläche in m&sup2;</label>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" class="form-control" required="required" name="wohnflaeche" id="wohnflaeche" value="<?php if($zwqm != ""){echo $zwqm;} ?>" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="bauart">Bauart</label>
+                        </div>
+                        <div class="col-md-6">
+                            <select name="bauart">
+                                <option value="Neubau" <?php if($zwbauart == "Neubau"){echo "selected";} ?>>Neubau</option>
+                                <option value="Bestandsbau" <?php if($zwbauart == "Bestandsbau"){echo "selected";} ?>>Bestandsbau</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="belueftung">Wohnraumlüftung</label>
+                        </div>
+                        <div class="col-md-6">
+                            <select name="belueftung">
+                                <option value="dezentral" <?php if($zwluft == "dezentral"){echo "selected";} ?>>dezentral</option>
+                                <option value="zentral" <?php if($zwluft == "zentral"){echo "selected";} ?>>zentral</option>
+                            </select>
+                        </div>
+                    </div>
+                    <!--
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="smarthome">Angebot mit Smarthome Option?</label>
+                        </div>
+                        <div class="col-md-6">
+                            <select name="smarthome">
+                                <option value="ja">ja</option>
+                                <option value="nein">nein</option>
+                                <option value="beides">mit beiden Optionen</option>
+                            </select>
+                        </div>
+                    </div>
+                    -->
+                    <!--
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="bauart">Wie viele Personen bewohnen die zu belüftenden Räumlichkeiten?</label>
+                        </div>
+                        <div class="col-md-6">
+                            <select name="personenzahl">
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4" selected="selected">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                            </select>
+                        </div>
+                    </div>
+                    -->
+                    <div class="row magnet-bottom">
+                        <div class="col-md-12">
+                            <button class="btn btn-primary btn-lg btn-block next-step" onclick="nxt()">Weiter zu Gebäudezustand <i class="fa fa-chevron-circle-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="col-md-12 well step" id="step2">
+                    <h3>Schritt 2: Gebäudezustand</h3>
+                    <p>Machen Sie bitte jetzt die Angaben zu dem Zustand Ihres Hauses bzw. Gebäudes. Diese Angaben helfen uns den genauen Bedarf zu ermitteln.</p>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="wohnflaeche">Wärmeverbundsystem bzw. Vollwärmeschutz</label>
+                        </div>
+                        <div class="col-md-6">
+                            <select name="verbundsystem">
+                                <option value="ja">Ja</option>
+                                <option value="nein">Nein</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="bauart">Neue Fenster vorhanden?</label>
+                        </div>
+                        <div class="col-md-6">
+                            <select name="fenster">
+                                <option value="ja">Ja</option>
+                                <option value="nein">Nein</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="bauart">Geschoßanzahl</label>
+                        </div>
+                        <div class="col-md-6">
+                            <select name="geschossanzahl">
+                                <option value="ein">Eingeschoßig</option>
+                                <option value="mehr">Mehrgeschoßig</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="bauart">Ihre Anmerkung</label>
+                        </div>
+                        <div class="col-md-6">
+                            <textarea name="anmerkungen" placeholder="Möchten Sie uns etwas mitteilen?"></textarea>
+                        </div>
+                    </div>
+                    <div class="row magnet-bottom">
+                        <div class="col-xs-2">
+                            <a class="back-link step2-back btn btn-default btn-lg" href="#" title="zurück"><i class="fa fa-chevron-circle-left" aria-hidden="true"></i></a>
+                        </div>
+                        <div class="col-xs-10">
+                            <button class="btn btn-primary btn-lg btn-block next-step">Weiter zum Raumplan <i class="fa fa-chevron-circle-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="col-md-12 well step" id="step3">
+                    <h3>Schritt 3: Raumplan und Termin</h3>
+                    <p>Jetzt können Sie Raumplan hochladen (optional) und ein telefonisches Beratungsgespräch vereinbaren (optional).</p>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="wohnflaeche">Daten hochladen<br>(jpg, pdf, png, bmp, max. 5 Mb)</label>
+                        </div>
+                        <div class="col-md-6">
+                            <input id="zw_file" type="file" name="raumplan" class="form-control input-lg" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="wohnflaeche">Daten hochladen<br>(jpg, pdf, png, bmp, max. 5 Mb)</label>
+                        </div>
+                        <div class="col-md-6">
+                            <input id="zw_file2" type="file" name="raumplan2" class="form-control input-lg" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="wohnflaeche">Daten hochladen<br>(jpg, pdf, png, bmp, max. 5 Mb)</label>
+                        </div>
+                        <div class="col-md-6">
+                            <input id="zw_file3" type="file" name="raumplan3" class="form-control input-lg" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="wohnflaeche">Daten hochladen<br>(jpg, pdf, png, bmp, max. 5 Mb)</label>
+                        </div>
+                        <div class="col-md-6">
+                            <input id="zw_file4" type="file" name="raumplan4" class="form-control input-lg" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="wohnflaeche">Daten hochladen<br>(jpg, pdf, png, bmp, max. 5 Mb)</label>
+                        </div>
+                        <div class="col-md-6">
+                            <input id="zw_file5" type="file" name="raumplan5" class="form-control input-lg" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label for="bauart">Wünsche Sie ein telefonisches Beratungsgespräch?</label>
+                        </div>
+                        <div class="col-md-6">
+                            <select name="termin">
+                                <option value="ja">Ja</option>
+                                <option value="nein">Nein</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row magnet-bottom">
+                        <div class="col-xs-2">
+                            <a class="back-link step2-back btn btn-default btn-lg" href="#" title="zurück"><i class="fa fa-chevron-circle-left" aria-hidden="true"></i></a>
+                        </div>
+                        <div class="col-xs-10">
+                            <button class="btn btn-primary btn-lg btn-block next-step">Weiter zu Ihren Daten <i class="fa fa-chevron-circle-right" aria-hidden="true"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Step 4 -->
+                <div class="col-md-12 well step" id="step4">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-3">
+                            <label>Anrede</label>
+                            <select required="required" id="step3-anrede" name="anrede" class="form-control">
+
+                                <option value="Herr">Herr</option>
+                                <option value="Frau">Frau</option>
+                                <option value="Firma">Firma</option>
+
+                            </select>
+                        </div>
+                        <div class="col-sm-6 col-md-4">
+                            <label>Vorname</label>
+                            <input required="required" id="step3-vorname" name="vorname" class="form-control" type="text">
+                        </div>
+                        <div class="col-sm-6 col-md-5">
+                            <label>Name</label>
+                            <input required="required" id="step3-name" name="name" class="form-control" type="text">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12">
+                            <label>Firma (optional)</label>
+                            <input id="step3-firma" name="firma" class="form-control" type="text">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12">
+                            <label>Straße, Nr.</label>
+                            <input required="required" id="step3-strase" name="strasse" class="form-control" type="text">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-5">
+                            <label>PLZ</label>
+                            <input required="required" id="step3-plz" name="plz" class="form-control" type="text">
+                        </div>
+                        <div class="col-xs-12 col-sm-7">
+                            <label>Ort</label>
+                            <input required="required" id="step3-ort" name="ort" class="form-control" type="text">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12">
+                            <label>Telefon</label>
+                            <input required="required" id="step3-telefon" name="telefon" class="form-control" type="tel">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12">
+                            <label>Handy</label>
+                            <input id="step3-handy" name="handy" class="form-control" type="tel">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12">
+                            <label>E-Mail-Adresse</label>
+                            <input required="required" id="step3-email" name="email" class="form-control" type="email">
+                        </div>
+                    </div>
+
+                    <div class="clearfix"></div>
+                    <div class="ps"></div>
+                    <div class="clearfix"></div>
+                    <div class="magnet-bottom">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <label><input required="required" type="checkbox" name="agb" value="1"> Ich habe die <a class="modal-link" data-page="agb" href="/agb" target="_blank">allgemeinen Geschäftsbedingugen</a> gelesen und stimme diesen ausdrücklich zu.</label>
+
+                                <label><input required="required" type="checkbox" name="datenschutz" value="1"> Ich habe die <a href="/datenschutz" class="modal-link" data-page="daten" target="_blank">Datenschutzerklärung</a> gelesen und stimme diesen ausdrücklich zu.</label>
+                            </div>
+                        </div>
+
+                        <div class="col-xs-2">
+                            <a class="back-link step2-back btn btn-default btn-lg" href="#" title="zurück"><i class="fa fa-chevron-circle-left" aria-hidden="true"></i></a>
+                        </div>
+                        <div class="col-xs-10">
+                            <button type="submit" id="step3-button" class="btn btn-success btn-lg btn-block next-step"><span>Anfrage unverbindlich senden</span> <i class="fa fa-chevron-circle-right" aria-hidden="true"></i></button>
+                        </div>
+
+                    </div>
+
+                </div>
+                <!-- Step 5 -->
+                <div class="col-md-12 well step" id="step5">
+                    <div class="form-wrapper finish text-center">
+                        <p>Bitte warten Sie, Ihre Daten werden an uns gesendet...</p>
+                        <p><i class="fa fa-spinner fa-pulse fa-3x fa-fw"></i></p>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <img src="<?php echo $this->getViewFileUrl('/images/Planung-650.jpg'); ?>" alt="Planungsservice für Wohnraumbeluftung" />
+    </div>
+</div>
+</div>
+<script type="text/javascript">
+    require(['jquery'], function ($) {
+        $(document).ready(function () {
+            $(document).on("click","button.next-step",function(){
+                var lock = 0;
+                var location = $(this).parent().parent().parent();
+                if($("#wohnflaeche").val() == "") {
+                    lock = 1;
+                }
+                if(location.attr("id") == "step4") {
+                    var a = $("#step4 input[required]").length;
+                    for(var i = 0; i < a; i++) {
+                        if(($("input[required]:eq("+i+")").val() == "") || ($("input[required]:eq(8)").is(":checked") == false) || ($("input[required]:eq(9)").is(":checked") == false)) {
+                            lock = 1;
+                        }
+                    }
+                }
+                if(lock != 1) {
+                    location.slideUp("slow");
+                    location.next().slideDown("slow");
+
+                };
+
+            });
+            //END Click next-step
+
+            $(document).on("click","a.back-link",function(){
+                var location = $(this).parent().parent().parent();
+                location.slideUp("slow");
+                location.prev().slideDown("slow");
+            });   
+        });
+
+
+    });
+</script>
+<!-- ZENTRALWEB BERATUNGSSERVICE -->
+
+
+<?php
+echo $this->getLayout()
+    ->createBlock('Magento\Cms\Block\Block')
+    ->setBlockId('planungsservice-module')
+    ->toHtml();
+?>
+<script src="https://www.google.com/recaptcha/api.js?render=6LfUykUdAAAAACQBb3SfbCI4lm_9BIftyrzJONnj"></script>
+<script>
+require([
+    'jquery'
+], function($) {
+    $(document).ready(function () {
+        // Intercept the final submit button (Step 4 "Anfrage unverbindlich senden")
+        $('#step3-button').on('click', function (e) {
+            e.preventDefault(); // stop immediate submit
+
+            grecaptcha.ready(function () {
+                grecaptcha.execute('6LfUykUdAAAAACQBb3SfbCI4lm_9BIftyrzJONnj', { action: 'submit' }).then(function (token) {
+                    // put token into hidden field
+                    $('#g-recaptcha-response').val(token);
+                    // now safely submit the form
+                    $('#step3-button').closest('form')[0].submit();
+                });
+            });
+        });
+    });
+});
+</script>

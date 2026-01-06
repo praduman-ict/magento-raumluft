@@ -1,0 +1,33 @@
+<?php
+$helper = $this->helper(\Sparsh\Testimonials\Helper\General::class);
+if ($helper->getConfigData()) { ?>
+    <div class="cms-block-content">
+        <form action="<?= $block->escapeUrl($block->getUrl('testimonials/addnew/add')); ?>"
+              class="dealership-form"
+              method="post"
+              id="testimonial-form"
+              data-mage-init='{"validation": {"errorClass": "mage-error"}}'
+              data-hasrequired="<?= $block->escapeHtml(__('* Required Fields')) ?>">
+            <fieldset class="fieldset">
+                <div class="field required">
+                    <label class="label sparsh-testimonial-label"><?= $block->escapeHtml(__('Name')); ?></label>
+                    <input type="text" name="name" id="testimonial-name" title="<?= $block->escapeHtml(__('Name')) ?>"
+                           data-validate="{required:true}" class="validate-length maximum-length-60">
+                </div>
+                <div class="field">
+                    <label class="label sparsh-testimonial-label"><?= $block->escapeHtml(__('Place')); ?></label>
+                    <input type="text" name="place" id="testimonial-place" title="<?= $block->escapeHtml(__('Place')) ?>" class="validate-length maximum-length-35">
+                </div>
+                <div class="field required">
+                    <label class="label sparsh-testimonial-label"><?= $block->escapeHtml(__('Message')); ?></label>
+                    <textarea class="validate-length maximum-length-150" rows="4" name="message" id="testimonial" title="<?= $block->escapeHtml(__('Message')) ?>"
+                              data-validate="{required:true,'validate-length':true}" ></textarea>
+                </div>
+            </fieldset>
+            <div class="actions">
+                <button class="action primary" title="" type="submit"><?= $block->escapeHtml(__('Save')); ?></button>
+                <a href="<?= $block->escapeUrl($block->getUrl('testimonials')) ?>" ><button class="action"  type="button"><?= $block->escapeHtml(__('Cancel')); ?></button></a>
+            </div>
+        </form>
+    </div>
+<?php } ?>

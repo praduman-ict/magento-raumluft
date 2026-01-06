@@ -1,0 +1,12 @@
+<?php
+$objectManager = \Magento\Framework\App\ObjectManager::getInstance();
+$category = $objectManager->get('Magento\Framework\Registry')->registry('current_category');//get current category
+if($category != null) {
+    $cat_banner = $category->getCatBanner();
+    if (isset($cat_banner) && !empty($cat_banner)){
+        echo "<div class='cat_banner' style='    background: #F2F2F2;padding: 10px 0px;'>";
+        echo $cat_banner;
+        echo "</div>";
+    }
+}
+?>

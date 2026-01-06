@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Magenest_MigrationTool::migration" title="Data Migration" translate="title" module="Magenest_MigrationTool"
+             sortOrder="60" parent="Magento_Backend::system" resource="Magenest_MigrationTool::migration"/>
+        <add id="Magenest_MigrationTool::setup_wizard" title="Setup Wizard" module="Magenest_MigrationTool"
+             sortOrder="10" parent="Magenest_MigrationTool::migration" resource="Magenest_MigrationTool::setup_wizard"
+             action="migration/setup"/>
+        <add id="Magenest_MigrationTool::configuration" title="Advanced Configuration" module="Magenest_MigrationTool"
+             sortOrder="20" parent="Magenest_MigrationTool::migration" resource="Magenest_MigrationTool::configuration"
+             action="adminhtml/system_config/edit/section/migration_tool"/>
+    </menu>
+</config>

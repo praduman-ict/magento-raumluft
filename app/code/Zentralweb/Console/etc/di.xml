@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Framework\Console\CommandList">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="zetralwebSyncorders" xsi:type="object">Zentralweb\Console\Consolecommand\Syncorders</item>
+            </argument>
+			<argument name="commands" xsi:type="array">
+                <item name="zetralwebSynclastorders" xsi:type="object">Zentralweb\Console\Consolecommand\Synclastorders</item>
+            </argument>
+			<argument name="commands" xsi:type="array">
+                <item name="zetralwebSynccats" xsi:type="object">Zentralweb\Console\Consolecommand\Synccats</item>
+            </argument>
+			<argument name="commands" xsi:type="array">
+                <item name="zetralwebSyncproducts" xsi:type="object">Zentralweb\Console\Consolecommand\Syncproducts</item>
+            </argument>
+            <argument name="commands" xsi:type="array">
+                <item name="zetralwebSyncreviews" xsi:type="object">Zentralweb\Console\Consolecommand\Syncreviews</item>
+            </argument>
+            <argument name="commands" xsi:type="array">
+                <item name="zetralwebFixsameimages" xsi:type="object">Zentralweb\Console\Consolecommand\Fixsameimages</item>
+            </argument>
+            <argument name="commands" xsi:type="array">
+                <item name="zetralwebSyncrelated" xsi:type="object">Zentralweb\Console\Consolecommand\Syncrelated</item>
+            </argument>
+            <argument name="commands" xsi:type="array">
+                <item name="zetralwebMultiselect" xsi:type="object">Zentralweb\Console\Consolecommand\Multiselect</item>
+            </argument>
+            <argument name="commands" xsi:type="array">
+                <item name="zetralwebSyncprice" xsi:type="object">Zentralweb\Console\Consolecommand\Syncprice</item>
+            </argument>
+            <argument name="commands" xsi:type="array">
+                <item name="zetralwebSyncstatuses" xsi:type="object">Zentralweb\Console\Consolecommand\Syncstatuses</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

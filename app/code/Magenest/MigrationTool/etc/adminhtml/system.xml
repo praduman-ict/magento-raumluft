@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * system.xml
+ *
+ * @copyright Copyright © 2020 Magenest JSC. All rights reserved.
+ * @author    dangnh@magenest.com
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="magenest" sortOrder="200">
+            <label>Magenest</label>
+        </tab>
+        <section id="migration_tool" translate="label" type="text" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>Data Migration</label>
+            <tab>magenest</tab>
+            <resource>Magenest_MigrationTool::configuration</resource>
+            <group id="media" type="text" showInDefault="1" showInWebsite="0" showInStore="0" translate="label comment" sortOrder="5">
+                <label>Media Settings</label>
+                <field id="migrate" type="button" sortOrder="1" showInDefault="1" showInWebsite="0" showInStore="0" translate="label">
+                    <label>Migrate</label>
+                    <frontend_model>Magenest\MigrationTool\Block\Adminhtml\System\Config\Form\Field\MigrateMedia</frontend_model>
+                </field>
+                <comment><![CDATA[If you want to migrate media, please contact our sales: <a href="mailto:sales@magenest.com">sales@magenest.com</a>]]></comment>
+            </group>
+            <group id="migration_settings" translate="label comment" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Migration Settings</label>
+                <field id="options" type="select" translate="label comment" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Options</label>
+                    <source_model>Magenest\MigrationTool\Model\Config\Source\MigrationOptions\OnlyReset</source_model>
+                    <comment><![CDATA[
+                    [-r|--reset] is an optional argument that starts migration from the beginning. You can use this argument for testing migration.
+                    ]]></comment>
+                </field>
+            </group>
+            <group id="migration_data" translate="label comment" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Migration Data</label>
+                <field id="options" type="select" translate="label comment" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Options</label>
+                    <source_model>Magenest\MigrationTool\Model\Config\Source\MigrationOptions\Both</source_model>
+                    <comment><![CDATA[
+                    [-a|--auto] is an optional argument that prevents migration from stopping when it encounters integrity check errors.<br/>
+                    [-r|--reset] is an optional argument that starts migration from the beginning. You can use this argument for testing migration.
+                    ]]></comment>
+                </field>
+            </group>
+            <group id="migration_delta" translate="label comment" sortOrder="10" showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Migration Delta</label>
+                <field id="options" type="select" translate="label comment" showInDefault="1" showInWebsite="0" showInStore="0" canRestore="1">
+                    <label>Options</label>
+                    <source_model>Magenest\MigrationTool\Model\Config\Source\MigrationOptions\OnlyReset</source_model>
+                    <comment><![CDATA[
+                    [-r|--reset] is an optional argument that starts migration from the beginning. You can use this argument for testing migration.
+                    ]]></comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

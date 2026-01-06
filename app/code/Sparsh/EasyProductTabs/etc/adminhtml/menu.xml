@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Sparsh_EasyProductTabs::product_tabs"
+             title="Easy Product Tabs"
+             module="Sparsh_EasyProductTabs"
+             sortOrder="50"
+             resource="Sparsh_EasyProductTabs::product_tabs"
+             action="sparsh_easy_product_tabs/index"
+             dependsOnConfig="sparsh_easy_product_tabs/general/enabled"
+        />
+    </menu>
+</config>
